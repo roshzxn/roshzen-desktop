@@ -257,7 +257,7 @@ PanelWindow {
     readonly property real overviewCoverScale: overviewController.overviewCoverScale
 
     // Hide when fullscreen
-    property var workspacesForMonitor: Hyprland.workspaces.values.filter(function(workspace) { return workspace.monitor && workspace.monitor.name == monitor.name; })
+    property var workspacesForMonitor: Hyprland.workspaces.values.filter(function(workspace) { return workspace?.monitor && monitor && workspace.monitor.name == monitor.name; })
     readonly property bool isFullscreen: {
         const wl = HyprlandData.windowList;
         const monitorData = HyprlandData.monitors.find(m => m.name === (monitor ? monitor.name : ""));

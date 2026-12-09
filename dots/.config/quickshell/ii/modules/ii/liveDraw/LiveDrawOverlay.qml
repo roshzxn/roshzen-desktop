@@ -244,10 +244,10 @@ Scope {
             Loader {
                 // The tray lives on the focused monitor only, so the other monitors need a
                 // surface only for ink of their own.
-                readonly property bool focused: String(Hyprland.focusedMonitor?.name ?? "") === screenScope.modelData.name
+                readonly property bool focused: String(Hyprland.focusedMonitor?.name ?? "") === (screenScope.modelData?.name ?? "")
                 active: LiveDraw.enabled
                     && (((LiveDraw.trayOpen || LiveDraw.spotlight || LiveDraw.zoom) && focused)
-                        || LiveDraw.screenHasInk(screenScope.modelData.name))
+                        || (screenScope.modelData && LiveDraw.screenHasInk(screenScope.modelData.name)))
 
                 sourceComponent: LiveDrawWindow {
                     screen: screenScope.modelData

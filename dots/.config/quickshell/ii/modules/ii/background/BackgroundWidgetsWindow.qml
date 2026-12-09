@@ -179,7 +179,7 @@ PanelWindow {
 
     // Fullscreen deferral logic
     property var workspacesForMonitor: Hyprland.workspaces.values.filter(function (workspace) {
-        return workspace.monitor && workspace.monitor.name == monitor.name;
+        return workspace?.monitor && monitor && workspace.monitor.name == monitor.name;
     })
     readonly property bool isFullscreen: {
         const wl = HyprlandData.windowList;

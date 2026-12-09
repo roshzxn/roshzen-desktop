@@ -142,8 +142,8 @@ Singleton {
         precip: "0 mm",
         visib: "0 km",
         press: "0 hPa",
-        temp: "0°C",
-        tempFeelsLike: "0°C",
+        temp: "--°",
+        tempFeelsLike: "--°",
         lastRefresh: "00:00",
     })
 

@@ -815,8 +815,8 @@ Item {
             id: materialShapeMaskContainer
             x: 0
             y: 0
-            width: screen.width
-            height: screen.height
+            width: screen?.width ?? 0
+            height: screen?.height ?? 0
             visible: wallpaperImageRoot.materialShapeShadowActive
             active: wallpaperImageRoot.materialShapeShadowActive
 
@@ -911,8 +911,8 @@ Item {
             id: centralWallpaperClipRect
             x: 0
             y: 0
-            width: screen.width
-            height: screen.height
+            width: screen?.width ?? 0
+            height: screen?.height ?? 0
             color: "transparent"
             opacity: wallpaperPlanes.realGnomePlaneHidden ? 0 : 1
             radius: wallpaperImageRoot.isGnomeLikeOverview

@@ -166,8 +166,8 @@ Scope {
                 dockRoot._naturalH = dockRoot.height - Math.round(dockRoot.islandReclaim);
             })
             readonly property bool mainAxisFromWindow: dock.isVertical ? dockRoot._windowH > 1 : dockRoot._windowW > 1
-            readonly property real availableW: (!dock.isVertical && dockRoot._windowW > 1) ? dockRoot._windowW : (screen?.width ?? 1920)
-            readonly property real availableH: (dock.isVertical && dockRoot._windowH > 1) ? dockRoot._windowH : (screen?.height ?? 1080)
+            readonly property real availableW: (!dock.isVertical && dockRoot.isFullWidth && dockRoot._windowW > 1) ? dockRoot._windowW : (screen?.width ?? 1920)
+            readonly property real availableH: (dock.isVertical && dockRoot.isFullWidth && dockRoot._windowH > 1) ? dockRoot._windowH : (screen?.height ?? 1080)
             readonly property bool barActive: GlobalStates.barOpen
             readonly property bool barIsVertical: Config.options?.bar?.vertical ?? false
             readonly property real barThickness: barActive? (barIsVertical ? (Config.options?.bar?.sizes?.width ?? Appearance.sizes.verticalBarWidth) : (Config.options?.bar?.sizes?.height ?? Appearance.sizes.barHeight)) : 0
