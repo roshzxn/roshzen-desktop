@@ -3202,7 +3202,7 @@ Item {
 
                         DragHandler {
                             id: islandDragHandler
-                            enabled: parent.enabled && parent.parent.enabled
+                            enabled: GlobalStates.editMode
                                 && !root.dragging
                                 && !root.anyContextMenuOpen
                             target: null

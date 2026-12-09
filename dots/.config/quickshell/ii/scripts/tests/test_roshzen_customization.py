@@ -216,6 +216,8 @@ class RoshzenBrandingAndLinkContractTests(unittest.TestCase):
         code_block = (ROOT / "services/ai/blocks/AiMessageCodeBlock.qml").read_text(encoding="utf-8")
         self.assertNotRegex(code_block, re.compile(r"^import org\.kde\.syntaxhighlighting$", re.M))
 
+        self.assertIn("property int translator: 0", (ROOT / "modules/common/Config.qml").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

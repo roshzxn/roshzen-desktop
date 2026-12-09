@@ -2872,7 +2872,7 @@ Singleton {
                 property int ai: 1 // 0: No | 1: Yes | 2: Local
                 property int weeb: 0 // 0: No | 1: Open | 2: Closet
                 property int wallpapers: 0 // 0: No | 1: Yes
-                property int translator: 1 // 0: No | 1: Default (illogical-impulse) | 2: Expressive (reworked)
+                property int translator: 0 // 0: No | 1: Default (illogical-impulse) | 2: Expressive (reworked)
                 property int player: 0 // 0: No | 1: Yes
                 property int phone: 1 // 0: No | 1: Yes — Phone tab (future KDE Connect + scrcpy external)
                 property int anki: 0 // 0: No | 1: Yes — Anki tab (scripts/anki, installs its engine on first use)
@@ -4385,7 +4385,7 @@ Singleton {
                             { "id": "t-date", "type": "date", "enabled": true, "showOnDesktop": true, "showOnLock": true, "disableSubComplication": false, "requireAll": [], "requireAny": [], "settings": { "dateFormat": "" } }
                         ]
                         property list<var> complications: [
-                            { "id": "c-weather", "type": "weather", "enabled": true, "showOnDesktop": true, "showOnLock": true, "requireAll": [], "requireAny": [], "settings": { "showCondition": false } },
+                            { "id": "c-weather", "type": "weather", "enabled": false, "showOnDesktop": false, "showOnLock": false, "requireAll": [], "requireAny": [], "settings": { "showCondition": false } },
                             { "id": "c-alarm", "type": "alarm", "enabled": true, "showOnDesktop": true, "showOnLock": true, "requireAll": [], "requireAny": [], "settings": { "hoursAhead": 12, "includePhone": true } }
                         ]
                         property string layout: "horizontal" // "horizontal" (paged), "vertical" (list)
@@ -4964,7 +4964,7 @@ Singleton {
                         property real x: 200
                         property real y: 200
                         property bool expressiveColors: false
-                        property string bottomButton1: "translator"
+                        property string bottomButton1: "notes"
                         property string bottomButton2: "phone"
                     }
                     property JsonObject ai_chat: JsonObject {
@@ -6348,7 +6348,7 @@ Singleton {
                         {
                             "centered": false,
                             "id": "weather",
-                            "visible": true
+                            "visible": false
                         }
                     ]
                     property list<var> right: [
@@ -8243,7 +8243,7 @@ Singleton {
                 property JsonObject modules: JsonObject {
                     property bool clipboard: true
                     property bool bluetooth: true
-                    property bool translator: true
+                    property bool translator: false
                     property bool mediaDownloader: true
                     property bool materialSymbols: true
                     property JsonObject typingTest: JsonObject {

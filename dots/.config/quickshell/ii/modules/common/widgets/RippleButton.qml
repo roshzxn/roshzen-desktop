@@ -283,7 +283,7 @@ Button {
                 // release then dismissed what had just opened.
                 if (root.altAction)
                     root.altAction();
-                if (root.rippleEnabled && root.animationsEnabled)
+                if (root.rippleEnabled && root.animationsEnabled && typeof root?.fadeRipple === "function")
                     root.fadeRipple();
                 return;
             }
@@ -292,7 +292,8 @@ Button {
             root.click();
             if (!root.rippleEnabled || !root.animationsEnabled)
                 return;
-            root.fadeRipple();
+            if (typeof root?.fadeRipple === "function")
+                root.fadeRipple();
         }
         // A finger has no right button. Everywhere the desktop shell says "right-click to
         // configure" — a quick toggle's settings dialog, most of all — a touch-first family
@@ -328,7 +329,8 @@ Button {
                 root.canceledAction(event);
             if (!root.rippleEnabled)
                 return;
-            root.fadeRipple();
+            if (typeof root?.fadeRipple === "function")
+                root.fadeRipple();
         }
     }
 
