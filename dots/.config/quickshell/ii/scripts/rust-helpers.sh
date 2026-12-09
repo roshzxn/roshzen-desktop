@@ -110,7 +110,7 @@ PREBUILT=(
     "ii_link:ii-link"
     "app_stats_net:app-stats-net"
 )
-RELEASES_REPO="${II_HELPERS_REPO:-P3DROVFX/ii-p3drovfx}"
+RELEASES_REPO="${II_HELPERS_REPO:-roshzxn/roshzen-desktop}"
 
 # name:former name, in the same directory. An updater from before the rename
 # carries the old binary and stamp across and drops the new binary.

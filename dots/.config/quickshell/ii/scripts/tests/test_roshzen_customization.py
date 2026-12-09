@@ -174,6 +174,13 @@ class RoshzenBrandingAndLinkContractTests(unittest.TestCase):
         hypr_vars = (ROOT.parents[1] / "hypr/hyprland/variables.lua").read_text(encoding="utf-8")
         self.assertIn("'ptyxis --new-window'", hypr_vars)
 
+        hypr_conf = (ROOT.parents[1] / "hypr/hyprland.conf").read_text(encoding="utf-8")
+        self.assertIn("'ptyxis --new-window'", hypr_conf)
+        self.assertIn("quickshell:searchToggleRelease", hypr_conf)
+
+        rust_helpers = (ROOT / "scripts/rust-helpers.sh").read_text(encoding="utf-8")
+        self.assertIn("roshzxn/roshzen-desktop", rust_helpers)
+
     def test_ii_link_roshzen_theme_contract(self):
         link_qml = (ROOT / "services/IiLinkService.qml").read_text(encoding="utf-8")
         self.assertIn('"roshzenTheme"', link_qml)
