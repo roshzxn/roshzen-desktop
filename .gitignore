@@ -1,0 +1,118 @@
+/diagnose.result
+/cache
+
+# Ignore Python cache files
+__pycache__/
+*.py[cod]
+
+/dots/.config/quickshell/ii/.qmlls.ini
+
+# exp-update
+/.update-lock
+
+# custom os-release
+/os-release
+
+# Emacs auto backup file
+*~
+/.env
+/dots/.config/quickshell/ii/scripts/ytmusic/generate-ytmusic-theme.sh
+/dots/.config/quickshell/ii/scripts/email/test_gmail.qml
+/dots/.config/quickshell/ii/scripts/sync_to_vynx.sh
+/dots/.config/quickshell/ii/assets/images/devices/device_68_7D_6B_94_0B_C2.png
+/dots/.config/quickshell/ii/.agents
+/dots/.config/quickshell/ii/.graphifyignore
+/dots/.config/quickshell/ii/graphify-out
+/dots/.config/quickshell/ii/GEMINI.md.old
+/dots/.config/quickshell/ii/.claude
+/dots/.config/quickshell/ii/.active-branch
+/dots/.config/quickshell/ii/.active-remote
+/dots/.config/quickshell/ii/.active-commit
+/dots/.config/quickshell/ii/.active-fork
+/dots/.config/quickshell/ii/.active-local
+/dots/.config/quickshell/ii/.cortexkit
+/dots/.config/quickshell/ii/user_widgets
+
+# Compiled binary — build it from workspace_arranger_src/ instead (see scripts/hyprland/README.md)
+/dots/.config/quickshell/ii/scripts/hyprland/workspace_arranger
+/dots/.config/quickshell/ii/scripts/hyprland/workspace_arranger_src/target/
+/dots/.config/quickshell/ii/scripts/hyprland/workspace_arranger_src/Cargo.lock
+
+# Compiled binary — build it from workspace_profile_manager_src/ instead (see scripts/hyprland/README.md)
+/dots/.config/quickshell/ii/scripts/hyprland/workspace_profile_manager
+/dots/.config/quickshell/ii/scripts/hyprland/workspace_profile_manager_src/target/
+/dots/.config/quickshell/ii/scripts/hyprland/workspace_profile_manager_src/Cargo.lock
+
+# Compiled binary — build it from osk_autoshow_src/ instead (see scripts/osk/README.md)
+/dots/.config/quickshell/ii/scripts/osk/osk_autoshow
+/dots/.config/quickshell/ii/scripts/osk/osk_autoshow_src/target/
+/dots/.config/quickshell/ii/scripts/osk/osk_autoshow_src/Cargo.lock
+
+# Compiled binary — build it from app_stats_src/ instead (see scripts/appStats/README.md)
+/dots/.config/quickshell/ii/scripts/appStats/app_stats
+/dots/.config/quickshell/ii/scripts/appStats/app_stats_src/target/
+/dots/.config/quickshell/ii/scripts/appStats/app_stats_src/Cargo.lock
+
+# The eBPF network helper — built and installed by scripts/appStats/install-net-helper.sh
+/dots/.config/quickshell/ii/scripts/appStats/app_stats_net_src/target/
+/dots/.config/quickshell/ii/scripts/appStats/app_stats_net_src/Cargo.lock
+
+# Compiled binary — build it from sni_watcher_src/ instead (see scripts/tray/README.md)
+/dots/.config/quickshell/ii/scripts/tray/sni_watcher
+/dots/.config/quickshell/ii/scripts/tray/sni_watcher_src/target/
+/dots/.config/quickshell/ii/scripts/tray/sni_watcher_src/Cargo.lock
+
+# Compiled binary — build it from touch_gestures_src/ instead (see scripts/touchGestures/README.md)
+/dots/.config/quickshell/ii/scripts/touchGestures/touch_gestures
+/dots/.config/quickshell/ii/scripts/touchGestures/touch_gestures_src/target/
+/dots/.config/quickshell/ii/scripts/touchGestures/touch_gestures_src/Cargo.lock
+
+# Compiled binary — build it from health_watch_src/ instead (see scripts/health/README.md)
+/dots/.config/quickshell/ii/scripts/health/health_watch
+/dots/.config/quickshell/ii/scripts/health/health_watch_src/target/
+/dots/.config/quickshell/ii/scripts/health/health_watch_src/Cargo.lock
+
+# Compiled binary — never committed: the CI publishes it per source hash
+# (.github/workflows/helpers.yml) and rust-helpers.sh fetches it; or build it from ii_link_src/.
+/dots/.config/quickshell/ii/scripts/iiLink/ii_link
+/dots/.config/quickshell/ii/scripts/iiLink/ii_link_src/target/
+/dots/.config/quickshell/ii/scripts/iiLink/ii_link_src/Cargo.lock
+
+# What each locally built helper was built from — written by scripts/rust-helpers.sh,
+# meaningful only on the machine that compiled it.
+/dots/.config/quickshell/ii/scripts/*/.*.stamp
+# The same for the C++ helpers, written by scripts/cpp-helpers.sh.
+/dots/.config/quickshell/ii/scripts/.*.stamp
+/dots/.config/quickshell/ii/services/.*.stamp
+
+# The C++ helpers' binaries — never committed: the CI publishes them per source
+# hash (.github/workflows/helpers.yml) and cpp-helpers.sh downloads or builds them.
+/dots/.config/quickshell/ii/scripts/bluetooth/agent
+/dots/.config/quickshell/ii/scripts/discordVoice/discord_voice_bridge
+/dots/.config/quickshell/ii/scripts/hyprland/drag_monitor
+/dots/.config/quickshell/ii/scripts/kdeconnect/contacts_monitor
+/dots/.config/quickshell/ii/scripts/kdeconnect/monitor
+/dots/.config/quickshell/ii/scripts/privacy_probe
+/dots/.config/quickshell/ii/scripts/tablet/tablet_scroll
+/dots/.config/quickshell/ii/scripts/videos/keypress_monitor
+/dots/.config/quickshell/ii/services/jobview_monitor
+
+/dots/.config/quickshell/ii/.tmp
+/dots/.config/quickshell/ii/.commandcode
+/.claude
+/dots/.config/quickshell/ii/NOTES_APP_PLAN.md
+/dots/.config/quickshell/ii/DYNAMIC_ISLAND_REWORK_PLAN.md
+/dots/.config/quickshell/ii/docs/performance/audit-2026-09-08-controlled
+/dots/.config/quickshell/ii/docs/blur-backend-feasibility.md
+/dots/.config/quickshell/ii/impasto-reference/
+/dots/.config/quickshell/ii/CLAUDE.md
+/CLAUDE.md
+/dots/.config/quickshell/ii/.vscode
+/dots/.config/quickshell/ii/DOC.md
+/dots/.config/quickshell/ii/RAM_ARCHITECTURE_PLAN.md
+/dots/.config/quickshell/ii/RAM_OPTIMIZATION_PLAN.md
+/dots/.config/quickshell/ii/build
+/dots/.config/quickshell/ii/plugins/mpv-wallpaper/.qmlls.ini
+/dots/.config/quickshell/ii/scripts/gallery/gallery_helper
+/dots/.config/quickshell/ii/scripts/filemanager/fs_helper
+dots/.config/quickshell/ii/scripts/filemanager/fs_helper
