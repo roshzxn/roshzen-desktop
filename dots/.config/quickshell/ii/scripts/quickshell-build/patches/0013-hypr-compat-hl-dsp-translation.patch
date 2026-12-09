@@ -1,0 +1,222 @@
+diff --git a/src/wayland/hyprland/ipc/connection.cpp b/src/wayland/hyprland/ipc/connection.cpp
+index c288426..b0b9b4c 100644
+--- a/src/wayland/hyprland/ipc/connection.cpp
++++ b/src/wayland/hyprland/ipc/connection.cpp
+@@ -7,6 +7,7 @@
+ #include <qcontainerfwd.h>
+ #include <qdir.h>
+ #include <qfileinfo.h>
++#include <qhash.h>
+ #include <qjsonarray.h>
+ #include <qjsondocument.h>
+ #include <qjsonobject.h>
+@@ -35,6 +36,186 @@ namespace qs::hyprland::ipc {
+ namespace {
+ QS_LOGGING_CATEGORY(logHyprlandIpc, "quickshell.hyprland.ipc", QtWarningMsg);
+ QS_LOGGING_CATEGORY(logHyprlandIpcEvents, "quickshell.hyprland.ipc.events", QtWarningMsg);
++
++QString stripLuaQuotes(QString s) {
++	s = s.trimmed();
++	if (s.length() >= 2 && ((s.startsWith(u'"') && s.endsWith(u'"')) || (s.startsWith(u'\'') && s.endsWith(u'\'')))) {
++		return s.mid(1, s.length() - 2);
++	}
++	return s;
++}
++
++QHash<QString, QString> parseLuaTableArgs(QString body) {
++	QHash<QString, QString> out;
++	body = body.trimmed();
++	if (body.startsWith(u'{') && body.endsWith(u'}')) {
++		body = body.mid(1, body.length() - 2).trimmed();
++	}
++	if (body.isEmpty()) return out;
++
++	QStringList parts;
++	QString cur;
++	QChar quote;
++	for (qsizetype i = 0; i < body.length(); ++i) {
++		const QChar ch = body[i];
++		if (!quote.isNull()) {
++			cur.append(ch);
++			if (ch == quote && (i == 0 || body[i - 1] != u'\\')) {
++				quote = QChar();
++			}
++		} else if (ch == u'"' || ch == u'\'') {
++			quote = ch;
++			cur.append(ch);
++		} else if (ch == u',') {
++			if (!cur.trimmed().isEmpty()) parts.append(cur.trimmed());
++			cur.clear();
++		} else {
++			cur.append(ch);
++		}
++	}
++	if (!cur.trimmed().isEmpty()) parts.append(cur.trimmed());
++
++	for (const auto& part: parts) {
++		const qsizetype eq = part.indexOf(u'=');
++		if (eq > 0) {
++			out.insert(part.left(eq).trimmed(), stripLuaQuotes(part.mid(eq + 1)));
++		}
++	}
++	return out;
++}
++
++QString translateHlDspRequest(const QString& request) {
++	const QString raw = request.trimmed();
++	if (!raw.startsWith(QLatin1String("hl.dsp."))) return raw;
++
++	const qsizetype braceIdx = raw.indexOf(u'{');
++	const qsizetype parenIdx = raw.indexOf(u'(');
++	QString fn;
++	QString inner;
++	if (parenIdx >= 0 && (braceIdx < 0 || parenIdx < braceIdx)) {
++		fn = raw.left(parenIdx).trimmed();
++		const qsizetype closeIdx = raw.lastIndexOf(u')');
++		inner = (closeIdx > parenIdx ? raw.mid(parenIdx + 1, closeIdx - parenIdx - 1) : raw.mid(parenIdx + 1)).trimmed();
++	} else if (braceIdx >= 0) {
++		fn = raw.left(braceIdx).trimmed();
++		inner = raw.mid(braceIdx).trimmed();
++	} else {
++		fn = raw;
++	}
++
++	const bool isTable = inner.startsWith(u'{');
++	const auto tbl = isTable ? parseLuaTableArgs(inner) : QHash<QString, QString>();
++	const QString scalar = isTable ? QString() : stripLuaQuotes(inner);
++
++	if (fn == QLatin1String("hl.dsp.focus")) {
++		if (tbl.contains("window")) return "focuswindow " + tbl.value("window");
++		if (tbl.contains("workspace")) return "workspace " + tbl.value("workspace");
++		if (tbl.contains("monitor")) return "focusmonitor " + tbl.value("monitor");
++		if (tbl.contains("direction")) return "movefocus " + tbl.value("direction");
++		return scalar.isEmpty() ? raw : ("focuswindow " + scalar);
++	}
++	if (fn == QLatin1String("hl.dsp.window.close")) {
++		if (tbl.contains("window")) return "closewindow " + tbl.value("window");
++		return scalar.isEmpty() ? QStringLiteral("killactive") : ("closewindow " + scalar);
++	}
++	if (fn == QLatin1String("hl.dsp.window.move")) {
++		if (tbl.contains("workspace")) {
++			const bool follow = tbl.value("follow").compare(QLatin1String("true"), Qt::CaseInsensitive) == 0;
++			const QString disp = follow ? QStringLiteral("movetoworkspace") : QStringLiteral("movetoworkspacesilent");
++			const QString ws = tbl.value("workspace");
++			return tbl.contains("window") ? QString("%1 %2,%3").arg(disp, ws, tbl.value("window")) : QString("%1 %2").arg(disp, ws);
++		}
++		if (tbl.contains("x") && tbl.contains("y")) {
++			const QString exact = tbl.value("exact").compare(QLatin1String("true"), Qt::CaseInsensitive) == 0 ? QStringLiteral("exact ") : QString();
++			const QString base = QString("movewindowpixel %1%2 %3").arg(exact, tbl.value("x"), tbl.value("y"));
++			return tbl.contains("window") ? (base + "," + tbl.value("window")) : base;
++		}
++		if (tbl.contains("direction")) return "movewindow " + tbl.value("direction");
++		return scalar.isEmpty() ? raw : ("movewindow " + scalar);
++	}
++	if (fn == QLatin1String("hl.dsp.window.resize")) {
++		if (tbl.contains("x") && tbl.contains("y")) {
++			const QString exact = tbl.value("exact").compare(QLatin1String("true"), Qt::CaseInsensitive) == 0 ? QStringLiteral("exact ") : QString();
++			const QString base = QString("resizewindowpixel %1%2 %3").arg(exact, tbl.value("x"), tbl.value("y"));
++			return tbl.contains("window") ? (base + "," + tbl.value("window")) : base;
++		}
++		return raw;
++	}
++	if (fn == QLatin1String("hl.dsp.window.swap")) {
++		if (tbl.contains("target")) return "swapwindow " + tbl.value("target");
++		return scalar.isEmpty() ? QStringLiteral("swapnext") : ("swapwindow " + scalar);
++	}
++	if (fn == QLatin1String("hl.dsp.window.float")) {
++		const QString action = tbl.value("action", scalar.isEmpty() ? QStringLiteral("toggle") : scalar);
++		QString op = QStringLiteral("togglefloating");
++		if (action == QLatin1String("float") || action == QLatin1String("true")) op = QStringLiteral("setfloating");
++		else if (action == QLatin1String("tile") || action == QLatin1String("false")) op = QStringLiteral("settiled");
++		return tbl.contains("window") ? (op + " " + tbl.value("window")) : op;
++	}
++	if (fn == QLatin1String("hl.dsp.window.fullscreen")) {
++		const QString mode = tbl.value("mode") == QLatin1String("maximize") ? QStringLiteral("1") : QStringLiteral("0");
++		return tbl.contains("window") ? QString("fullscreenstate %1 %2").arg(mode, tbl.value("window")) : ("fullscreen " + mode);
++	}
++	if (fn == QLatin1String("hl.dsp.window.pin")) {
++		return tbl.contains("window") ? ("pin " + tbl.value("window")) : QStringLiteral("pin");
++	}
++	if (fn == QLatin1String("hl.dsp.window.center")) {
++		return tbl.contains("window") ? ("centerwindow " + tbl.value("window")) : QStringLiteral("centerwindow");
++	}
++	if (fn == QLatin1String("hl.dsp.window.set_prop")) {
++		if (tbl.contains("window") && tbl.contains("prop")) {
++			return QString("setprop %1 %2 %3").arg(tbl.value("window"), tbl.value("prop"), tbl.value("value")).trimmed();
++		}
++		return raw;
++	}
++	if (fn == QLatin1String("hl.dsp.workspace.toggle_special")) {
++		const QString name = tbl.value("workspace", scalar);
++		return name.isEmpty() ? QStringLiteral("togglespecialworkspace") : ("togglespecialworkspace " + name);
++	}
++	if (fn == QLatin1String("hl.dsp.workspace.move")) {
++		const QString mon = tbl.value("monitor");
++		const QString ws = tbl.value("workspace");
++		if (!ws.isEmpty() && !mon.isEmpty()) return QString("moveworkspacetomonitor %1 %2").arg(ws, mon);
++		if (!mon.isEmpty()) return "movecurrentworkspacetomonitor " + mon;
++		return raw;
++	}
++	if (fn == QLatin1String("hl.dsp.global")) {
++		return "global " + tbl.value("name", scalar);
++	}
++	if (fn == QLatin1String("hl.dsp.exec_cmd")) {
++		return "exec " + tbl.value("command", scalar);
++	}
++	if (fn == QLatin1String("hl.dsp.submap")) {
++		const QString name = tbl.value("name", scalar);
++		return "submap " + (name.isEmpty() ? QStringLiteral("reset") : name);
++	}
++	if (fn == QLatin1String("hl.dsp.exit")) {
++		return QStringLiteral("exit");
++	}
++	if (fn == QLatin1String("hl.dsp.dpms")) {
++		const QString state = tbl.value("state", scalar.isEmpty() ? QStringLiteral("toggle") : scalar);
++		return tbl.contains("monitor") ? QString("dpms %1 %2").arg(state, tbl.value("monitor")) : ("dpms " + state);
++	}
++	if (fn == QLatin1String("hl.dsp.cursor.move")) {
++		if (tbl.contains("x") && tbl.contains("y")) return QString("movecursor %1 %2").arg(tbl.value("x"), tbl.value("y"));
++		return raw;
++	}
++	if (fn == QLatin1String("hl.dsp.group.toggle")) return QStringLiteral("togglegroup");
++	if (fn == QLatin1String("hl.dsp.group.next")) return QStringLiteral("changegroupactive f");
++	if (fn == QLatin1String("hl.dsp.group.prev")) return QStringLiteral("changegroupactive b");
++	if (fn == QLatin1String("hl.dsp.event")) return "event " + tbl.value("name", scalar);
++	if (fn == QLatin1String("hl.dsp.layout")) return "layoutmsg " + tbl.value("msg", scalar);
++	if (fn == QLatin1String("hl.dsp.send_shortcut")) {
++		const QString key = tbl.value("key");
++		if (!key.isEmpty()) {
++			const QString mods = tbl.value("mods");
++			const QString win = tbl.value("window");
++			return win.isEmpty() ? QString("sendshortcut %1,%2,").arg(mods, key) : QString("sendshortcut %1,%2,%3").arg(mods, key, win);
++		}
++		return raw;
++	}
++	return raw;
++}
+ } // namespace
+ 
+ QBindable<HyprlandMonitor*> HyprlandIpc::bindableFocusedMonitor() const {
+@@ -214,17 +395,18 @@ void HyprlandIpc::makeRequest(
+ }
+ 
+ void HyprlandIpc::dispatch(const QString& request) {
++	const QString effectiveRequest = this->bUsingLua.value() ? request : translateHlDspRequest(request);
+ 	this->makeRequest(
+-	    ("dispatch " + request).toUtf8(),
+-	    [request](bool success, const QByteArray& response) {
++	    ("dispatch " + effectiveRequest).toUtf8(),
++	    [effectiveRequest](bool success, const QByteArray& response) {
+ 		    if (!success) {
+-			    qCWarning(logHyprlandIpc) << "Failed to request dispatch of" << request;
++			    qCWarning(logHyprlandIpc) << "Failed to request dispatch of" << effectiveRequest;
+ 			    return;
+ 		    }
+ 
+ 		    if (response != "ok") {
+ 			    qCWarning(logHyprlandIpc)
+-			        << "Dispatch request" << request << "failed with error" << response;
++			        << "Dispatch request" << effectiveRequest << "failed with error" << response;
+ 		    }
+ 	    }
+ 	);

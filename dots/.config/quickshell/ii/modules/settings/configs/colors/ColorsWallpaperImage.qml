@@ -70,13 +70,13 @@ Item {
         source: root.usesWallpaperEngine ? "file:///tmp/wpe_screenshot.png?t=" + root.background.wallpaperEngineId : ""
     }
 
-    // Only once nothing above can show: the file is unreadable and no thumbnail could be made.
+    // Show lightweight scaled source immediately until a cached thumbnail is Ready.
     StyledImage {
         anchors.fill: parent
         visible: root.usesWallpaperEngine ? engineShot.status === Image.Error
-            : root.thumbnailSource !== "" && sharp.status === Image.Error && !sharp.thumbnailGenerationRunning
-                && preview.status !== Image.Ready
+            : (root.thumbnailSource !== "" && preview.status !== Image.Ready && sharp.status !== Image.Ready)
         fillMode: Image.PreserveAspectCrop
-        source: visible ? root.defaultPath : ""
+        sourceSize.width: Math.max(256, Math.round(root.width))
+        source: visible ? (root.usesWallpaperEngine ? root.defaultPath : root.thumbnailSource) : ""
     }
 }

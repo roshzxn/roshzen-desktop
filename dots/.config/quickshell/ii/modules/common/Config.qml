@@ -6005,7 +6005,7 @@ Singleton {
                 property string expressiveColorTheme: "content"
                 property bool amoledBackground: false // Pure black, opaque bar and dynamic island background
                 property bool verbose: true
-                property bool vertical: true
+                property bool vertical: false
                 property bool enableVolumeScroll: true
                 property bool enableBrightnessScroll: true
                 property bool sidebarClickOpen: true

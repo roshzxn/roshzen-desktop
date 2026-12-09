@@ -9,7 +9,6 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
-import org.kde.syntaxhighlighting
 
 ColumnLayout {
     id: root
@@ -24,6 +23,7 @@ ColumnLayout {
     property var messageData: {}
     property bool isCommandRequest: segmentLang === "command"
     property var displayLang: (isCommandRequest ? "bash" : segmentLang)
+    property string _syntaxDefName: ""
 
     property real codeBlockBackgroundRounding: Appearance.rounding.small
     property real codeBlockHeaderPadding: 3
@@ -59,7 +59,7 @@ ColumnLayout {
                 font.pixelSize: Appearance.font.pixelSize.small
                 font.weight: Font.DemiBold
                 color: Appearance.colors.colOnLayer2
-                text: root.displayLang ? Repository.definitionForName(root.displayLang).name : "plain"
+                text: root._syntaxDefName || root.displayLang || "plain"
             }
 
             Item { Layout.fillWidth: true }
@@ -248,12 +248,22 @@ ColumnLayout {
                             }
                         }
 
-                        SyntaxHighlighter {
-                            id: highlighter
-                            textEdit: codeTextArea
-                            repository: Repository
-                            definition: Repository.definitionForName(root.displayLang || "plaintext")
-                            theme: Appearance.syntaxHighlightingTheme
+                        Component.onCompleted: {
+                            try {
+                                const obj = Qt.createQmlObject(
+                                    'import QtQuick; import org.kde.syntaxhighlighting; SyntaxHighlighter { property var targetEdit; property string langName: "plaintext"; property string themeName: ""; textEdit: targetEdit; repository: Repository; definition: Repository.definitionForName(langName); theme: themeName }',
+                                    codeTextArea,
+                                    "OptionalSyntaxHighlighter"
+                                );
+                                if (obj) {
+                                    obj.targetEdit = codeTextArea;
+                                    obj.langName = Qt.binding(() => root.displayLang || "plaintext");
+                                    obj.themeName = Qt.binding(() => Appearance.syntaxHighlightingTheme);
+                                    root._syntaxDefName = obj.definition?.name ?? root.displayLang ?? "";
+                                }
+                            } catch (e) {
+                                // Optional syntax highlighting plugin not installed; plain monospace code block stays functional.
+                            }
                         }
                     }
                 }

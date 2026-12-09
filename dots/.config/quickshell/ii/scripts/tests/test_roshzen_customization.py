@@ -203,6 +203,19 @@ class RoshzenBrandingAndLinkContractTests(unittest.TestCase):
         self.assertIn('"edition": "roshzen"', main_rs)
         self.assertIn("--version", main_rs)
 
+    def test_ubuntu_hypr053_and_optional_qml_runtime_compat(self):
+        patch_0013 = ROOT / "scripts/quickshell-build/patches/0013-hypr-compat-hl-dsp-translation.patch"
+        self.assertTrue(patch_0013.is_file(), f"Missing patch: {patch_0013}")
+
+        config_qml = (ROOT / "modules/common/Config.qml").read_text(encoding="utf-8")
+        self.assertNotIn("property bool verbose: true\n                property bool vertical: true", config_qml)
+
+        updates = (ROOT / "services/ShellUpdates.qml").read_text(encoding="utf-8")
+        self.assertIn('root.activeFork = (parts[2] ?? "").trim() || "roshzen";', updates)
+
+        code_block = (ROOT / "services/ai/blocks/AiMessageCodeBlock.qml").read_text(encoding="utf-8")
+        self.assertNotRegex(code_block, re.compile(r"^import org\.kde\.syntaxhighlighting$", re.M))
+
 
 if __name__ == "__main__":
     unittest.main()

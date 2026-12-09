@@ -274,7 +274,7 @@ Singleton {
                 const parts = text.split("---");
                 root.activeRemote = (parts[0] ?? "").trim();
                 root.activeBranch = (parts[1] ?? "").trim() || "main";
-                root.activeFork = (parts[2] ?? "").trim() || "p3drovfx";
+                root.activeFork = (parts[2] ?? "").trim() || "roshzen";
                 root.activeCommit = (parts[3] ?? "").trim();
 
                 if (!root._probeAfterState) return;

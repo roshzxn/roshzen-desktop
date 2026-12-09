@@ -62,7 +62,9 @@ APT_RUNTIME=(
     python3-gi python3-dbus python3-pil fd-find git zip unzip bluez jq curl
     ffmpeg socat poppler-utils adb scrcpy rclone
     wl-clipboard cliphist playerctl brightnessctl fuzzel wlogout hypridle hyprlock
+    grim slurp imagemagick
     qt6-wayland qml6-module-qt5compat-graphicaleffects qml6-module-qtmultimedia qml6-module-qtpositioning
+    qml6-module-org-kde-syntaxhighlighting
 )
 
 APT_BUILD=(
