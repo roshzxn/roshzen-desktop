@@ -305,11 +305,11 @@ Singleton {
                 Quickshell.execDetached(["notify-send", "Pomodoro", notificationMessage, "-a", "Shell", "--hint=boolean:suppress-sound:true"]);
             SoundService.playEvent("pomodoro", "alarm-clock-elapsed");
 
-            const long = pomodoroBreak && (pomodoroCycle + 1 == cyclesBeforeLongBreak);
+            const isLong = pomodoroBreak && (pomodoroCycle + 1 == cyclesBeforeLongBreak);
             root.alert = {
-                kind: long ? "longBreak" : pomodoroBreak ? "break" : "focus",
+                kind: isLong ? "longBreak" : pomodoroBreak ? "break" : "focus",
                 label: "Pomodoro",
-                minutes: Math.floor((long ? longBreakTime : pomodoroBreak ? breakTime : focusTime) / 60)
+                minutes: Math.floor((isLong ? longBreakTime : pomodoroBreak ? breakTime : focusTime) / 60)
             };
 
             if (!pomodoroBreak) {

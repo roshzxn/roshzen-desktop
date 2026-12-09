@@ -361,9 +361,9 @@ Singleton {
 		const wanted = String(key ?? "").trim().toLowerCase();
 		if (!player || wanted === "")
 			return false;
-		const short = wanted.replace(/\.desktop$/, "").split(".").pop();
+		const shortKey = wanted.replace(/\.desktop$/, "").split(".").pop();
 		const names = root.playerNames(player);
-		return names.indexOf(wanted) !== -1 || names.indexOf(short) !== -1;
+		return names.indexOf(wanted) !== -1 || names.indexOf(shortKey) !== -1;
 	}
 
 	function isPinnedPlayer(player: MprisPlayer): bool {

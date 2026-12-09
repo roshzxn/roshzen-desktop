@@ -646,8 +646,8 @@ ItemContextDialog {
                     if (kept.length > 0)
                         out.push({ "title": title, "rows": kept });
                 };
-                const row = (label, value, sub, long) => ({
-                    "label": label, "value": value ? String(value) : "", "sub": sub ?? "", "long": long === true
+                const row = (label, value, sub, isLong) => ({
+                    "label": label, "value": value ? String(value) : "", "sub": sub ?? "", "long": isLong === true
                 });
                 const e = root.entry;
                 const dock = root.pinKey !== "";

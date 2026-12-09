@@ -181,6 +181,14 @@ class RoshzenBrandingAndLinkContractTests(unittest.TestCase):
         rust_helpers = (ROOT / "scripts/rust-helpers.sh").read_text(encoding="utf-8")
         self.assertIn("roshzxn/roshzen-desktop", rust_helpers)
 
+        # Qt 6.10 QML parser rejects JS reserved words (`short`/`long`) as identifiers
+        mpris = (ROOT / "services/MprisController.qml").read_text(encoding="utf-8")
+        timer = (ROOT / "services/TimerService.qml").read_text(encoding="utf-8")
+        dialog = (ROOT / "modules/ii/background/shortcuts/DesktopShortcutContextDialog.qml").read_text(encoding="utf-8")
+        self.assertNotIn("const short =", mpris)
+        self.assertNotIn("const long =", timer)
+        self.assertNotIn("(label, value, sub, long)", dialog)
+
     def test_ii_link_roshzen_theme_contract(self):
         link_qml = (ROOT / "services/IiLinkService.qml").read_text(encoding="utf-8")
         self.assertIn('"roshzenTheme"', link_qml)
