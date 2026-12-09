@@ -29,6 +29,7 @@
 
 set -u
 
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:${PATH:-/usr/local/bin:/usr/bin:/bin}"
 args=("$@")
 ((${#args[@]} > 0)) || args=(-c ii)
 # The shell and every process it spawns inherit this directory. A launcher's
